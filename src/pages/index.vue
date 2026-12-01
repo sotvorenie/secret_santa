@@ -13,8 +13,11 @@ import ArrowIcon from "@icons/ArrowIcon.vue";
 import UserIcon from "@icons/UserIcon.vue";
 import GiftIcon from "@icons/GiftIcon.vue";
 
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
+import {ReceiversService} from "@api/receivers/ReceiversService.ts";
 const userStore = useUserStore();
+import useReceiversStore from "@/stores/useReceiversStore.ts";
+const receiversStore = useReceiversStore();
 
 const router = useRouter()
 
@@ -70,6 +73,17 @@ const handleDone = () => {
   usersModalVisible.value = false
   stepIndex.value++
 }
+
+const getSaveReceiversValue = async () => {
+  try {
+    const response = await ReceiversService.getSaveReceiversValue()
+    receiversStore.isSaveReceivers = response[0].save_receivers
+  } catch {
+    receiversStore.isSaveReceivers = false
+  }
+}
+
+await getSaveReceiversValue()
 </script>
 
 <template>

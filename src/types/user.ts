@@ -3,6 +3,7 @@ export interface User {
     name: string
     isChosen: boolean
     isChose: boolean
+    receiver?: string
 }
 
 export interface UserGift {

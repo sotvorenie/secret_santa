@@ -9,7 +9,7 @@ import {formatName} from "@composables/useFormatName.ts";
 import ButtonUi from "@ui/ButtonUi.vue";
 import Modal from "@ui/Modal.vue";
 
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 const userStore = useUserStore();
 
 defineProps<{

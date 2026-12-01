@@ -19,7 +19,7 @@ export default defineConfig({
             '@icons': '/src/components/icons',
             '@composables': '/src/composables',
             '@data': '/src/data',
-            '@store': '/src/store',
+            '@store': '/src/stores',
             '@utils': '/src/utils',
             '@components': '/src/components/blocks',
             '@ui': '/src/components/ui',

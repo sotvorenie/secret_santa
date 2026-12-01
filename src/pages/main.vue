@@ -7,8 +7,10 @@ import {UserService} from "@api/users/UserService.ts";
 
 import MainContent from "@components/main/MainContent.vue";
 
-import useUserStore from "@store/useUserStore.ts";
+import useUserStore from "@/stores/useUserStore.ts";
 const userStore = useUserStore();
+import useReceiversStore from "@/stores/useReceiversStore.ts";
+const receiversStore = useReceiversStore();
 
 const users = ref<User[]>([])
 const randomUser = ref<User | null>(null)
@@ -50,6 +52,7 @@ const updateUsers = async () => {
   const dataForMe: User = {
     ...userStore.currentUser,
     isChose: true,
+    ...(receiversStore.isSaveReceivers && {receiver: randomUser.value.name})
   }
 
   await Promise.all([
